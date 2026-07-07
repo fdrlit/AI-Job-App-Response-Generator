@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #f4efe0;
+  --color-paper-raised: #fbf8ef;
+  --color-paper-line: #d9cfb0;
+  --color-ink: #1e2a38;
+  --color-ink-soft: #5a6473;
+  --color-airmail-blue: #2a4b8d;
+  --color-airmail-red: #b23a2e;
+  --color-stamp-green: #3f6b4e;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-raised: var(--color-paper-raised);
+  --color-paper-line: var(--color-paper-line);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-airmail-blue: var(--color-airmail-blue);
+  --color-airmail-red: var(--color-airmail-red);
+  --color-stamp-green: var(--color-stamp-green);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-doc {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.airmail-stripe {
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-airmail-red) 0,
+    var(--color-airmail-red) 14px,
+    var(--color-paper-raised) 14px,
+    var(--color-paper-raised) 20px,
+    var(--color-airmail-blue) 20px,
+    var(--color-airmail-blue) 34px,
+    var(--color-paper-raised) 34px,
+    var(--color-paper-raised) 40px
+  );
+}
+
+.field-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-paper-line);
+  padding: 0.5rem 0.125rem;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  transition: border-color 150ms ease, border-width 150ms ease;
+}
+
+.field-input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--color-airmail-blue);
+  padding-bottom: calc(0.5rem - 1px);
+}
+
+.field-input::placeholder {
+  color: var(--color-ink-soft);
+  opacity: 0.6;
+}
+
+.stamp-btn {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  border-radius: 3px;
+  padding: 0.65rem 1.1rem;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.stamp-btn:active {
+  transform: scale(0.97);
+}
+
+.postmark {
+  animation: postmark-in 220ms ease-out;
+}
+
+@keyframes postmark-in {
+  from {
+    transform: scale(0.85) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+}
+
+.letter-sheet {
+  transform: translateY(0) rotate(-0.35deg);
+  animation: letter-in 320ms ease-out;
+}
+
+@keyframes letter-in {
+  from {
+    transform: translateY(10px) rotate(0deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(-0.35deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postmark,
+  .letter-sheet {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-airmail-blue);
+  outline-offset: 2px;
+}
